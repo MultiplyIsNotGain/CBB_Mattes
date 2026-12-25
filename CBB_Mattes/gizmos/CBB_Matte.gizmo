@@ -6,7 +6,7 @@ Gizmo {
  addUserKnob {4 matte l Matte M {"pick a matte" }}
  addUserKnob {4 source l "Made from" t "Full frame is for a background plate with no useful alpha" M {alpha "full frame"}}
  addUserKnob {22 refresh l Refresh t "Update every CBB node in this comp to the latest matte list" +STARTLINE T "try:\n    import cbb_mattes\nexcept ImportError:\n    nuke.message(\'CBB Mattes is not installed here.\')\nelse:\n    cbb_mattes.refresh_button()"}
- addUserKnob {26 info l "" -STARTLINE T "CBB_Matte v0.11, list 0"}
+ addUserKnob {26 info l "" -STARTLINE T "CBB_Matte v0.11.1, list 0"}
 }
  Input {
   inputs 0

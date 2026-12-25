@@ -13,7 +13,7 @@ import re
 
 import cbb_mattes_config as config  # lives in the artists' CBB_Mattes folder
 
-VERSION = "0.11"
+VERSION = "0.11.1"
 COLOURS = ("red", "green", "blue", "alpha")
 WORD = r"[A-Za-z][A-Za-z0-9_]*"
 RESERVED = {"rgb", "rgba", "alpha", "depth", "motion", "forward", "backward", "mask", "deep", "all", "none",

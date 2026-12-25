@@ -27,7 +27,7 @@ Gizmo {
  picture true
  addUserKnob {1 clash l "" +INVISIBLE}
  addUserKnob {22 refresh l Refresh t "Update every CBB node in this comp to the latest matte list" +STARTLINE T "try:\n    import cbb_mattes\nexcept ImportError:\n    nuke.message(\'CBB Mattes is not installed here.\')\nelse:\n    cbb_mattes.refresh_button()"}
- addUserKnob {26 info l "" -STARTLINE T "CBB_Merge v0.11, list 0"}
+ addUserKnob {26 info l "" -STARTLINE T "CBB_Merge v0.11.1, list 0"}
 }
  Input {
   inputs 0

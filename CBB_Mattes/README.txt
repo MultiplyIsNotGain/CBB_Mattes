@@ -1,4 +1,5 @@
-CBB Mattes v0.11: DI mattes for the colourist
+CBB Mattes v0.11.1
+Automatically build and manage consistent DI mattes across your whole show.
 
 CBB_Mattes             give this to everyone
 CBB_Mattes_Supervisor  give this to supervisors only, as well as CBB_Mattes
