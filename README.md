@@ -2,7 +2,7 @@
 
 Mattes for the colourist, made while you comp in Nuke. Tag each element with a name and merge as normal. Every matte is cut by whatever goes in front of it, so it still fits the final picture.
 
-**Early version, not released yet.** So far it has only been tested in Nuke Indie 17.1 on Windows, not over a network or on a render farm.
+**Early version.** So far it has only been tested in Nuke Indie 17.1 on Windows, not over a network or on a render farm.
 
 Made by Mark Gordon, [couldbebetter.art](https://couldbebetter.art).
 
@@ -13,8 +13,9 @@ Made by Mark Gordon, [couldbebetter.art](https://couldbebetter.art).
 
 ## Install
 
-1. Copy the `CBB_Mattes` folder into your `.nuke` folder. You want the one with `menu.py` directly inside it. Supervisors copy `CBB_Mattes_Supervisor` as well.
-2. Open `init.py` in `.nuke`, or make a new text file with that name, and add these lines. Artists leave out the last one.
+1. Download `CBB_Mattes.zip` from the [latest release](https://github.com/MultiplyIsNotGain/CBB_Mattes/releases/latest) and unzip it.
+2. Copy the `CBB_Mattes` folder into your `.nuke` folder. You want the one with `menu.py` directly inside it. Supervisors copy `CBB_Mattes_Supervisor` as well.
+3. Open `init.py` in `.nuke`, or make a new text file with that name, and add these lines. Artists leave out the last one.
 
    ```python
    import nuke
@@ -22,9 +23,9 @@ Made by Mark Gordon, [couldbebetter.art](https://couldbebetter.art).
    nuke.pluginAddPath('./CBB_Mattes_Supervisor')
    ```
 
-3. Restart Nuke. The nodes are under CBB in the node toolbar.
+4. Restart Nuke. The nodes are under CBB in the node toolbar.
 
-How to start a show and use the nodes is in [README.txt](CBB_Mattes/README.txt).
+How to start a show and use the nodes is on [the site](https://couldbebetter.art/#how-mattes-works) and in [README.txt](CBB_Mattes/README.txt).
 
 ## Licence
 
