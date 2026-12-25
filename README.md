@@ -1,6 +1,6 @@
 # CBB_Mattes
 
-Mattes for the colourist, made while you comp in Nuke. Tag each element with a name and merge as normal. Every matte is cut by whatever goes in front of it, so it still fits the final picture.
+Automatically build and manage consistent DI mattes across your whole show, in Nuke. Tag each element with a name and merge as normal. Every matte is cut by whatever goes in front of it, so it still fits the final picture.
 
 **Early version.** So far it has only been tested in Nuke Indie 17.1 on Windows, not over a network or on a render farm.
 
