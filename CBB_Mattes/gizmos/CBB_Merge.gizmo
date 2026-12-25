@@ -1,0 +1,185 @@
+Gizmo {
+ inputs 2
+ help "A Merge that keeps the mattes right: A cuts itself out of every matte in B, tagged or not."
+ label "NO SHOW SET\nuse your show's version"
+ tile_color 0x86a0f5ff
+ addUserKnob {20 CBB_Merge l Merge}
+ addUserKnob {41 operation T PictureMerge.operation}
+ addUserKnob {41 sRGB l "Video colorspace" -STARTLINE T PictureMerge.sRGB}
+ addUserKnob {41 screen_alpha l "alpha masking" -STARTLINE T PictureMerge.screen_alpha}
+ addUserKnob {41 bbox l "set bbox to" T PictureMerge.bbox}
+ addUserKnob {41 metainput l "metadata from" -STARTLINE T PictureMerge.metainput}
+ addUserKnob {41 rangeinput l "range from" -STARTLINE T PictureMerge.rangeinput}
+ addUserKnob {26 line1 l ""}
+ addUserKnob {41 Achannels l "A channels" T PictureMerge.Achannels}
+ addUserKnob {41 Bchannels l "B channels" T PictureMerge.Bchannels}
+ addUserKnob {41 output T PictureMerge.output}
+ addUserKnob {41 also_merge l "also merge" T PictureMerge.also_merge}
+ addUserKnob {26 line2 l ""}
+ addUserKnob {41 maskChannelMask l "mask" T PictureMerge.maskChannelMask}
+ addUserKnob {41 inject -STARTLINE T PictureMerge.inject}
+ addUserKnob {41 invert_mask l "invert" -STARTLINE T PictureMerge.invert_mask}
+ addUserKnob {41 fringe -STARTLINE T PictureMerge.fringe}
+ addUserKnob {41 mix T PictureMerge.mix}
+ addUserKnob {26 line3 l ""}
+ addUserKnob {4 mattes l mattes t "Auto: A cuts the mattes in B by its alpha, mix and mask, whatever the operation. Add only: no cutting, for glows and flares. Leave alone: the mattes in B pass straight through." M {auto "hold out" "add only" "leave alone"}}
+ addUserKnob {6 picture l "merge the picture" t "Turn off to add a loose roto matte without touching the image" -STARTLINE}
+ picture true
+ addUserKnob {1 clash l "" +INVISIBLE}
+ addUserKnob {22 refresh l Refresh t "Update every CBB node in this comp to the latest matte list" +STARTLINE T "try:\n    import cbb_mattes\nexcept ImportError:\n    nuke.message(\'CBB Mattes is not installed here.\')\nelse:\n    cbb_mattes.refresh_button()"}
+ addUserKnob {26 info l "" -STARTLINE T "CBB_Merge v0.11, list 0"}
+}
+ Input {
+  inputs 0
+  number 2
+  name mask
+  xpos 900
+  ypos 0
+ }
+set K [stack 0]
+ Input {
+  inputs 0
+  number 1
+  name A
+  xpos 300
+  ypos 0
+ }
+set A0 [stack 0]
+ Input {
+  inputs 0
+  name B
+  xpos 0
+  ypos 0
+ }
+set B0 [stack 0]
+push $B0
+ Multiply {
+  channels all
+  value 0
+  name BlackB
+  xpos 400
+  ypos 60
+ }
+set Z [stack 0]
+push $A0
+push $Z
+ Copy {
+  inputs 2
+  from0 none
+  to0 none
+  channels all
+  bbox "A side"
+  name FillA
+  xpos 300
+  ypos 120
+ }
+set A [stack 0]
+push $A0
+ Multiply {
+  channels all
+  value 0
+  name BlackA
+  xpos 600
+  ypos 60
+ }
+set Z [stack 0]
+push $B0
+push $Z
+ Copy {
+  inputs 2
+  from0 none
+  to0 none
+  channels all
+  bbox "A side"
+  name FillB
+  xpos 500
+  ypos 120
+ }
+set B [stack 0]
+push $K
+push $A
+push $B
+ Merge2 {
+  operation {{parent.PictureMerge.operation}}
+  also_merge all
+  inputs 2+1
+  maskChannelMask {{{parent.PictureMerge.maskChannelMask}}}
+  invert_mask {{parent.PictureMerge.invert_mask}}
+  fringe {{parent.PictureMerge.fringe}}
+  mix {{parent.PictureMerge.mix}}
+  bbox {{parent.PictureMerge.bbox}}
+  name SameAsPicture
+  xpos 600
+  ypos 200
+ }
+push $B0
+push $K
+push $A
+push $B
+ Merge2 {
+  operation max
+  also_merge all
+  inputs 2+1
+  maskChannelMask {{{parent.PictureMerge.maskChannelMask}}}
+  invert_mask {{parent.PictureMerge.invert_mask}}
+  fringe {{parent.PictureMerge.fringe}}
+  mix {{parent.PictureMerge.mix}}
+  bbox {{parent.PictureMerge.bbox}}
+  name AddOnly
+  xpos 450
+  ypos 200
+ }
+push $K
+push $A
+push $B
+ Merge2 {
+  operation over
+  also_merge all
+  inputs 2+1
+  maskChannelMask {{{parent.PictureMerge.maskChannelMask}}}
+  invert_mask {{parent.PictureMerge.invert_mask}}
+  fringe {{parent.PictureMerge.fringe}}
+  mix {{parent.PictureMerge.mix}}
+  bbox {{parent.PictureMerge.bbox}}
+  name HoldOut
+  xpos 300
+  ypos 200
+ }
+ Switch {
+  inputs 4
+  which {{"parent.mattes ? parent.mattes-1 : (\[lsearch -exact {under atop in out mask stencil xor copy conjoint-over disjoint-over} \[value parent.PictureMerge.operation]] >= 0 ? 3 : 0)"}}
+  name MatteMode
+  xpos 300
+  ypos 260
+ }
+set M [stack 0]
+push $K
+push $A0
+push $B0
+ Merge2 {
+  inputs 2+1
+  name PictureMerge
+  xpos 0
+  ypos 200
+ }
+push $B0
+ Switch {
+  inputs 2
+  which {{parent.picture}}
+  name PictureOn
+  xpos 0
+  ypos 260
+ }
+ ModifyMetaData {
+  metadata {{set cbb/mattes "\[set a {}; set b {}; catch {set b \[metadata -n parent.B cbb/mattes]}; if {\[value parent.mattes] ne \"leave alone\"} {catch {set a \[metadata -n parent.A cbb/mattes]}}; lsort -unique \[concat \$b \$a]]"}}
+  name RememberNames
+  xpos 0
+  ypos 320
+ }
+ Output {
+  label "list 0"
+  name Output1
+  xpos 0
+  ypos 380
+ }
+end_group

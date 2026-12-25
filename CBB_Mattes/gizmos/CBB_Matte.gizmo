@@ -1,0 +1,38 @@
+Gizmo {
+ help "Tags an element with a matte name. Put it right before CBB_Merge, after any roto or grade that changes the alpha."
+ label "NO SHOW SET\nuse your show's version"
+ tile_color 0xd08ca8ff
+ addUserKnob {20 CBB_Matte}
+ addUserKnob {4 matte l Matte M {"pick a matte" }}
+ addUserKnob {4 source l "Made from" t "Full frame is for a background plate with no useful alpha" M {alpha "full frame"}}
+ addUserKnob {22 refresh l Refresh t "Update every CBB node in this comp to the latest matte list" +STARTLINE T "try:\n    import cbb_mattes\nexcept ImportError:\n    nuke.message(\'CBB Mattes is not installed here.\')\nelse:\n    cbb_mattes.refresh_button()"}
+ addUserKnob {26 info l "" -STARTLINE T "CBB_Matte v0.11, list 0"}
+}
+ Input {
+  inputs 0
+  name Element
+  xpos 0
+  ypos 0
+ }
+set E [stack 0]
+push $E
+ Switch {
+  inputs 1
+  which {{"parent.matte<=0 ? parent.matte : 0"}}
+  name Picked
+  xpos 0
+  ypos 140
+ }
+ ModifyMetaData {
+  metadata {{set cbb/mattes "\[expr {\[value parent.matte] eq \"pick a matte\" ? \"\" : \[value parent.matte]}]"}}
+  name RememberName
+  xpos 0
+  ypos 200
+ }
+ Output {
+  label "list 0"
+  name Output1
+  xpos 0
+  ypos 260
+ }
+end_group

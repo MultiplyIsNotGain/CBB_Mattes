@@ -1,0 +1,10 @@
+NoOp {
+ inputs 0
+ name CBB_MatteSupervisor
+ tile_color 0x1f8a8cff
+ label "matte list"
+ hide_input true
+ addUserKnob {20 CBB_Mattes l "CBB Mattes"}
+ addUserKnob {2 show_folder l "Show folder" t "The window fills this in when you choose a folder"}
+ addUserKnob {22 open_list l "Open matte list" T "try:\n    import cbb_mattes_supervisor\nexcept ImportError:\n    nuke.message('This is the supervisor node. You can delete it, your mattes do not need it.')\nelse:\n    cbb_mattes_supervisor.show(nuke.thisNode()\['show_folder'].value(), nuke.thisNode().fullName())" +STARTLINE}
+}
