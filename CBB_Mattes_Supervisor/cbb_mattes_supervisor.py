@@ -340,5 +340,5 @@ def create():
 
 
 def install():
-    menu = nuke.menu("Nodes").addMenu(config.MENU)
-    menu.addCommand("CBB_MatteSupervisor", create)
+    menu = nuke.menu("Nodes").addMenu(config.MENU, icon="CBB.png")
+    menu.addCommand("CBB_MatteSupervisor", create, icon="CBB_MatteSupervisor.png")

@@ -268,10 +268,9 @@ def install():
     _recheck.setSingleShot(True)
     _recheck.setInterval(50)
     _recheck.timeout.connect(lambda: recolour())
-    menu = nuke.menu("Nodes").addMenu(config.MENU)
-    menu.addCommand("CBB_Matte", lambda: create("CBB_Matte"))
+    menu = nuke.menu("Nodes").addMenu(config.MENU, icon="CBB.png")
+    menu.addCommand("CBB_Matte", lambda: create("CBB_Matte"), icon="CBB_Matte.png")
     menu.addCommand("CBB_Merge", lambda: create("CBB_Merge"), icon="Merge.png")
-    menu.addCommand("Update mattes in this comp", lambda: update(True))
     # Nuke sees a show's node as its full path, so these listen to every node and pick out ours.
     nuke.addOnUserCreate(node_added)
     nuke.addAutolabel(label_drawn)

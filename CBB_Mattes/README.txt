@@ -1,4 +1,4 @@
-CBB Mattes v0.11.1
+CBB Mattes v0.11.2
 Automatically build and manage consistent DI mattes across your whole show.
 
 CBB_Mattes             give this to everyone
